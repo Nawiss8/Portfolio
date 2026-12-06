@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Projet Essence Violette - Portfolio Nawiss Makaya</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- Style pour le menu responsive (identique à projets.html) -->
+  <style>
+    .mobile-nav-toggle {
+      display: none;
+    }
+
+    @media (max-width: 1200px) {
+      .navmenu ul {
+        display: none;
+      }
+
+      .mobile-nav-toggle {
+        display: block;
+        position: absolute;
+        right: 15px;
+        top: 20px;
+        z-index: 9998;
+        border: 0;
+        background: none;
+        font-size: 24px;
+        transition: all 0.4s;
+        outline: none !important;
+        line-height: 1;
+        cursor: pointer;
+        text-align: right;
+      }
+
+      .navmenu-mobile {
+        position: fixed;
+        overflow: hidden;
+        top: 0;
+        right: 0;
+        left: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.9);
+        transition: 0.3s;
+        z-index: 9997;
+        padding-top: 70px;
+      }
+
+      .navmenu-mobile ul {
+        display: block !important;
+        position: absolute;
+        top: 55px;
+        right: 15px;
+        bottom: 15px;
+        left: 15px;
+        padding: 10px 0;
+        background-color: #fff;
+        overflow-y: auto;
+        transition: 0.3s;
+      }
+
+      .navmenu-mobile li {
+        padding: 0;
+      }
+
+      .navmenu-mobile a {
+        padding: 10px 20px;
+        font-size: 15px;
+        color: #333;
+      }
+
+      .navmenu-mobile a:hover {
+        color: #fff;
+        background: #0078ff;
+      }
+
+      .mobile-nav-active .mobile-nav-toggle {
+        color: #fff;
+      }
+    }
+  </style>
+
+  <!-- Style de la page détaillée -->
+  <style>
+    html { scroll-behavior: smooth; }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-page {
+      background: linear-gradient(-45deg, #f5f7fa, #e4e8eb, #f5f7fa);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      padding: 60px 0 80px;
+      min-height: 80vh;
+    }
+
+    .detail-container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 22px;
+      background: white;
+      border: 2px solid #3498db;
+      color: #3498db;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .back-link:hover {
+      background: #3498db;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .detail-hero {
+      text-align: center;
+      margin: 35px 0 30px;
+    }
+
+    .detail-tag {
+      display: inline-block;
+      background: #f1c40f;
+      color: #2c3e50;
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .detail-hero h1 {
+      font-size: 2.6rem;
+      color: #2c3e50;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+      margin: 0 0 25px 0;
+    }
+
+    .detail-hero h1::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #3498db;
+      border-radius: 2px;
+    }
+
+    .detail-hero p {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Sommaire */
+    .detail-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .detail-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      background: white;
+      border: 2px solid #3498db;
+      color: #3498db;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .detail-nav a:hover {
+      background: #3498db;
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+    }
+
+    /* Cartes de contenu */
+    .detail-card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px 32px;
+      margin-bottom: 28px;
+      border-top: 4px solid #3498db;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      scroll-margin-top: 100px;
+      animation: fadeInUp 0.7s ease-out;
+      animation-fill-mode: backwards;
+    }
+
+    .detail-card h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin: 0 0 18px 0;
+    }
+
+    .detail-card h2 i {
+      color: #3498db;
+    }
+
+    .detail-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      background: #3498db;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.95rem;
+    }
+
+    .detail-body {
+      color: #555;
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    .detail-body img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 18px auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+    }
+
+    .detail-body ul,
+    .detail-body ol {
+      padding-left: 22px;
+    }
+
+    .detail-body li {
+      margin-bottom: 8px;
+    }
+
+    /* Étapes en frise */
+    .steps-timeline {
+      list-style: none;
+      padding-left: 0 !important;
+      margin: 0;
+      counter-reset: step;
+      border-left: 3px solid #d6e6f5;
+      margin-left: 14px;
+    }
+
+    .steps-timeline li {
+      position: relative;
+      padding: 0 0 22px 34px;
+      counter-increment: step;
+    }
+
+    .steps-timeline li::before {
+      content: counter(step);
+      position: absolute;
+      left: -17px;
+      top: 0;
+      width: 31px;
+      height: 31px;
+      background: #3498db;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.35);
+    }
+
+    .steps-timeline li:last-child {
+      padding-bottom: 0;
+    }
+
+    .steps-timeline strong {
+      color: #2c3e50;
+    }
+
+
+    /* Onglets : une seule section visible à la fois */
+    .detail-card { display: none; }
+    .detail-card.active { display: block; }
+    .detail-nav a.active {
+      background: #3498db;
+      color: white;
+      box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+    }
+
+    /* Petites images + grosses images à remplir */
+    .split { display: flex; align-items: center; gap: 24px; }
+    .split > .split-text { flex: 1; }
+    .split > .mini-img { flex: 0 0 130px; }
+
+    .mini-img, .big-img { margin: 0; text-align: center; }
+    .mini-img img { width: 130px; height: 130px; object-fit: cover; margin: 0 auto; }
+    .big-img { margin-top: 22px; }
+    .big-img img { width: 100%; }
+
+    /* Cadre pointillé visible seulement tant que l'image n'existe pas */
+    .mini-img.empty, .big-img.empty {
+      border: 2px dashed #b5c9dc;
+      border-radius: 12px;
+      color: #95a5b4;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-img.empty { height: 130px; }
+    .big-img.empty { height: 220px; }
+    .mini-img.empty::before, .big-img.empty::before { content: "Image à ajouter"; }
+
+    .short-list { list-style: none; padding-left: 0 !important; margin: 0 0 6px 0; }
+    .short-list li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+    .short-list li i { color: #3498db; font-size: 1.1rem; line-height: 1.6; }
+    .short-list.bad li i { color: #e67e22; }
+    .short-list.good li i { color: #27ae60; }
+
+    .sub-title { font-size: 1.05rem; font-weight: 700; color: #2c3e50; margin: 14px 0 8px; }
+    .sub-title:first-child { margin-top: 0; }
+
+    @media (max-width: 576px) {
+      .split { flex-direction: column-reverse; }
+      .split > .mini-img { flex: none; }
+    }
+
+    @media (max-width: 768px) {
+      .detail-page { padding: 40px 0 60px; }
+      .detail-hero h1 { font-size: 1.9rem; }
+      .detail-card { padding: 22px 18px; }
+      .detail-card h2 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+  <header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">Nawiss</h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Menu</a></li>
+          <li class="dropdown"><a href="#"><span>BTS SIO</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="btssio.html">BTS SIO ? c'est quoi ?</a></li>
+              <li><a href="veille.html">Veille Technologique</a></li>
+              <li><a href="patrimoine.html">Patrimoine Informatique</a></li>
+              <li><a href="epreuves.html">Les Epreuves</a></li>
+              <li><a href="#"></a></li>
+            </ul>
+          </li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="projets.html" class="active">Projets</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-social-links">
+
+      </div>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </div>
+  </header>
+
+  <!-- Script pour le menu responsive -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
+      const navmenu = document.querySelector('#navmenu');
+
+      mobileNavToggle.addEventListener('click', function(e) {
+        document.body.classList.toggle('mobile-nav-active');
+        this.classList.toggle('bi-list');
+        this.classList.toggle('bi-x');
+        navmenu.classList.toggle('navmenu-mobile');
+      });
+
+      // Fermer le menu quand on clique sur un lien
+      document.querySelectorAll('#navmenu a').forEach(navLink => {
+        navLink.addEventListener('click', () => {
+          if (document.body.classList.contains('mobile-nav-active')) {
+            document.body.classList.remove('mobile-nav-active');
+            mobileNavToggle.classList.toggle('bi-list');
+            mobileNavToggle.classList.toggle('bi-x');
+            navmenu.classList.toggle('navmenu-mobile');
+          }
+        });
+      });
+    });
+  </script>
+
+  <!-- ================= PAGE DÉTAILLÉE : Projet Essence Violette ================= -->
+  <main class="detail-page">
+    <div class="detail-container">
+
+      <a href="projets.html" class="back-link"><i class="bi bi-arrow-left"></i> Retour aux projets</a>
+
+      <div class="detail-hero">
+        <span class="detail-tag"><i class="bi bi-star-fill"></i> Projet à la une</span>
+        <h1>Projet Essence Violette</h1>
+        <p>Site vitrine pour une boutique de parfums à Tourrettes-sur-Loup.</p>
+      </div>
+
+      <!-- Sommaire -->
+      <nav class="detail-nav">
+        <a href="#contexte"><i class="bi bi-bullseye"></i> Contexte</a>
+        <a href="#deroule"><i class="bi bi-list-check"></i> Déroulé</a>
+        <a href="#difficultes"><i class="bi bi-lightbulb-fill"></i> Difficultés / Facilités</a>
+        <a href="#avis"><i class="bi bi-heart-fill"></i> Aimé / Pas aimé</a>
+        <a href="#apport"><i class="bi bi-gift-fill"></i> Apport</a>
+      </nav>
+
+      <!--
+        👉 POUR REMPLIR : chaque onglet a une petite image (à côté du texte)
+        et une grosse image (en dessous). Change juste le src.
+        Le cadre pointillé "Image à ajouter" disparaît tout seul quand l'image existe.
+      -->
+
+      <section class="detail-card" id="contexte">
+        <h2><span class="detail-num">1</span> <i class="bi bi-bullseye"></i> Contexte</h2>
+        <div class="detail-body">
+          <div class="split">
+            <div class="split-text">
+            <ul class="short-list ">
+              <li><i class="bi bi-person-heart"></i><span>Une cliente novice en informatique avait besoin d'un site vitrine.</span></li>
+              <li><i class="bi bi-shop"></i><span>Sa boutique de parfums est à Tourrettes-sur-Loup.</span></li>
+              <li><i class="bi bi-droplet-fill"></i><span>Eaux de toilette, savons, brumes d'oreiller… tout en violet.</span></li>
+            </ul>
+            </div>
+          <figure class="mini-img">
+            <!-- 👉 petite image : change le src -->
+            <img src="https://violettesdetourrettes.fr/158-home_default/parfum-d-ambiance.jpg" alt="" onerror="this.parentNode.classList.add('empty');this.style.display='none'">
+          </figure>
+          </div>
+          <figure class="big-img">
+          <!-- 👉 grosse image : change le src -->
+          <img src="assets/img/Capture d'écran 2026-12-06 194449.png" alt="" onerror="this.parentNode.classList.add('empty');this.style.display='none'">
+        </figure>
+        </div>
+      </section>
+      <section class="detail-card" id="deroule">
+        <h2><span class="detail-num">2</span> <i class="bi bi-list-check"></i> Déroulé</h2>
+        <div class="detail-body">
+          <div class="split">
+            <div class="split-text">
+            <ul class="steps-timeline">
+            <li><strong>Rencontre avec la cliente</strong><br>Comprendre ce qu'elle voulait.</li>
+            <li><strong>Création du site</strong><br>Environ 3 semaines, en 2023.</li>
+            <li><strong>Points réguliers</strong><br>Je lui montrais l'avancée et je corrigeais.</li>
+            <li><strong>Finalisation</strong><br>Derniers ajustements avant de lui remettre le site.</li>
+          </ul>
+            </div>
+          <figure class="mini-img">
+            <!-- 👉 petite image : change le src -->
+            <img src="assets/img/ev-deroule-petite.png" alt="" onerror="this.parentNode.classList.add('empty');this.style.display='none'">
+          </figure>
+          </div>
+          <figure class="big-img">
+          <!-- 👉 grosse image : change le src -->
+          <img src="assets/img/ev-deroule-grosse.png" alt="" onerror="this.parentNode.classList.add('empty');this.style.display='none'">
+        </figure>
+        </div>
+      </section>
+      <section class="detail-card" id="difficultes">
+        <h2><span class="detail-num">3</span> <i class="bi bi-lightbulb-fill"></i> Difficultés / Facilités</h2>
+        <div class="detail-body">
+          <div class="split">
+            <div class="split-text">
+            <p class="sub-title">😓 Difficultés</p>
+            <ul class="short-list bad">
+              <li><i class="bi bi-database-fill"></i><span>Les bases de données : je ne les maîtrisais pas.</span></li>
+              <li><i class="bi bi-cloud-slash-fill"></i><span>Le site serait hébergé ailleurs, mais je pensais devoir l'héberger.</span></li>
+              <li><i class="bi bi-question-circle-fill"></i><span>Je codais des choses que je ne comprenais pas.</span></li>
+              <li><i class="bi bi-exclamation-triangle-fill"></i><span>Résultat : un site plus complexe que nécessaire.</span></li>
+            </ul>
+            <p class="sub-title">😎 Facilités</p>
+            <ul class="short-list good">
+              <li><i class="bi bi-code-slash"></i><span>Le site en lui-même n'était pas si compliqué à coder.</span></li>
+              <li><i class="bi bi-chat-heart-fill"></i><span>La cliente était à l'écoute et disponible.</span></li>
+              <li><i class="bi bi-file-earmark-code-fill"></i><span>Je connaissais déjà les bases du HTML et du CSS.</span></li>
+            </ul>
+            </div>
+          <figure class="mini-img">
+            <!-- 👉 petite image : change le src -->
+            <img src="assets/img/ev-difficultes-petite.png" alt="" onerror="this.parentNode.classList.add('empty');this.style.display='none'">
+          </figure>
+          </div>
+          <figure class="big-img">
+          <!-- 👉 grosse image : change le src -->
+          <img src="assets/img/ev-difficultes-grosse.png" alt="" onerror="this.parentNode.classList.add('empty');this.style.display='none'">
+        </figure>
+        </div>
+      </section>
+      <section class="detail-card" id="avis">
+        <h2><span class="detail-num">4</span> <i class="bi bi-heart-fill"></i> Aimé / Pas aimé</h2>
+        <div class="detail-body">
+          <div class="split">
+            <div class="split-text">
+            <p class="sub-title">👍 Aimé</p>
+            <ul class="short-list good">
+              <li><i class="bi bi-people-fill"></i><span>Le contact avec la cliente.</span></li>
+            </ul>
+            <p class="sub-title">👎 Pas aimé</p>
+            <ul class="short-list bad">
+              <li><i class="bi bi-emoji-dizzy"></i><span>Je prenais parfois des décisions peu rationnelles.</span></li>
+            </ul>
+            </div>
+          <figure class="mini-img">
+            <!-- 👉 petite image : change le src -->
+            <img src="assets/img/ev-avis-petite.png" alt="" onerror="this.parentNode.classList.add('empty');this.style.display='none'">
+          </figure>
+          </div>
+          <figure class="big-img">
+          <!-- 👉 grosse image : change le src -->
+          <img src="assets/img/ev-avis-grosse.png" alt="" onerror="this.parentNode.classList.add('empty');this.style.display='none'">
+        </figure>
+        </div>
+      </section>
+      <section class="detail-card" id="apport">
+        <h2><span class="detail-num">5</span> <i class="bi bi-gift-fill"></i> Ce que ça m'a apporté</h2>
+        <div class="detail-body">
+          <div class="split">
+            <div class="split-text">
+            <ul class="short-list ">
+              <li><i class="bi bi-person-check-fill"></i><span>De l'autonomie : ne plus toujours me reposer sur quelqu'un.</span></li>
+              <li><i class="bi bi-eye-fill"></i><span>Regarder mon travail avec un œil extérieur.</span></li>
+              <li><i class="bi bi-briefcase-fill"></i><span>Un pied dans le monde pro et la demande client.</span></li>
+              <li><i class="bi bi-megaphone-fill"></i><span>En indépendant : aller chercher les clients, pas les attendre.</span></li>
+            </ul>
+            </div>
+          <figure class="mini-img">
+            <!-- 👉 petite image : change le src -->
+            <img src="assets/img/ev-apport-petite.png" alt="" onerror="this.parentNode.classList.add('empty');this.style.display='none'">
+          </figure>
+          </div>
+          <figure class="big-img">
+          <!-- 👉 grosse image : change le src -->
+          <img src="assets/img/ev-apport-grosse.png" alt="" onerror="this.parentNode.classList.add('empty');this.style.display='none'">
+        </figure>
+        </div>
+      </section>
+
+      <div class="text-center">
+        <a href="projets.html" class="back-link"><i class="bi bi-arrow-left"></i> Retour aux projets</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="footer" class="footer light-background">
+    <div class="container">
+      <div class="copyright text-center ">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">nawiss</strong> <span>All Rights Reserved<br></span></p>
+      </div>
+      <div class="social-links d-flex justify-content-center">
+        <a href="https://www.linkedin.com/in/nawiss-makaya-37119a230/"><i class="bi bi-linkedin"></i></a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <!-- Script des onglets -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const tabs = document.querySelectorAll('.detail-nav a');
+      const panels = document.querySelectorAll('.detail-card');
+
+      function showTab(id) {
+        let found = false;
+        panels.forEach(p => { if (p.id === id) found = true; });
+        if (!found) id = panels[0].id;
+        panels.forEach(p => p.classList.toggle('active', p.id === id));
+        tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + id));
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function (e) {
+          e.preventDefault();
+          const id = this.getAttribute('href').substring(1);
+          showTab(id);
+          history.replaceState(null, '', '#' + id);
+        });
+      });
+
+      showTab(location.hash.substring(1));
+    });
+  </script>
+
+</body>
+</html>

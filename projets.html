@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="utf-8">
@@ -26,18 +26,18 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-  
+
   <!-- Style pour le menu responsive -->
   <style>
     .mobile-nav-toggle {
       display: none;
     }
-    
+
     @media (max-width: 1200px) {
       .navmenu ul {
         display: none;
       }
-      
+
       .mobile-nav-toggle {
         display: block;
         position: absolute;
@@ -53,7 +53,7 @@
         cursor: pointer;
         text-align: right;
       }
-      
+
       .navmenu-mobile {
         position: fixed;
         overflow: hidden;
@@ -66,7 +66,7 @@
         z-index: 9997;
         padding-top: 70px;
       }
-      
+
       .navmenu-mobile ul {
         display: block !important;
         position: absolute;
@@ -79,31 +79,27 @@
         overflow-y: auto;
         transition: 0.3s;
       }
-      
+
       .navmenu-mobile li {
         padding: 0;
       }
-      
+
       .navmenu-mobile a {
         padding: 10px 20px;
         font-size: 15px;
         color: #333;
       }
-      
+
       .navmenu-mobile a:hover {
         color: #fff;
         background: #0078ff;
       }
-      
+
       .mobile-nav-active .mobile-nav-toggle {
         color: #fff;
       }
     }
 
-    /* Nouveau CSS pour la section Projets */
-    /* [Tous les styles CSS existants pour la section projets restent inchangés] */
-    /* ... */
-    
     /* Correction pour les liens des projets */
     .project-link {
       display: inline-flex;
@@ -117,9 +113,9 @@
       text-decoration: none;
       transition: all 0.3s ease;
       box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
-      cursor: pointer; /* Ajout pour indiquer que c'est cliquable */
+      cursor: pointer;
       position: relative;
-      z-index: 2; /* Assure que le lien est au-dessus des autres éléments */
+      z-index: 2;
     }
 
     .project-link:hover {
@@ -128,7 +124,6 @@
       box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
     }
 
-    /* Assure que toute la carte est cliquable */
     .project-card {
       position: relative;
     }
@@ -164,7 +159,7 @@
         </ul>
       </nav>
       <div class="header-social-links">
-    
+
       </div>
       <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
     </div>
@@ -175,14 +170,14 @@
     document.addEventListener('DOMContentLoaded', function() {
       const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
       const navmenu = document.querySelector('#navmenu');
-      
+
       mobileNavToggle.addEventListener('click', function(e) {
         document.body.classList.toggle('mobile-nav-active');
         this.classList.toggle('bi-list');
         this.classList.toggle('bi-x');
         navmenu.classList.toggle('navmenu-mobile');
       });
-      
+
       // Fermer le menu quand on clique sur un lien
       document.querySelectorAll('#navmenu a').forEach(navLink => {
         navLink.addEventListener('click', () => {
@@ -213,11 +208,37 @@
       </div>
 
       <div class="projects-grid" data-aos="fade-up" data-aos-delay="200">
-        <!-- Projet 1 - Site vitrine -->
-        <div class="project-card filter-web">
+
+        <!-- ================= PROJETS MIS EN AVANT (exposé) ================= -->
+
+        <!-- Projet à la une 1 - Essence Violette -->
+        <div class="project-card project-featured filter-web" data-project="essence-violette" tabindex="0" role="button" aria-label="Ouvrir la fiche du projet Essence Violette">
+          <div class="project-img-container">
+            <img src="https://static.vecteezy.com/ti/photos-gratuite/t1/33034459-parfum-bouteille-avec-epanouissement-lilas-dans-une-magnifique-violet-couleur-ai-genere-photo.jpeg" alt="Projet Essence Violette" class="project-img">
+            <span class="project-badge">HTML/CSS/JAVASCRIPT</span>
+            <span class="featured-badge"><i class="bi bi-star-fill"></i> À la une</span>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">Projet Essence Violette</h3>
+            <p class="project-description">Développement d'un site web autour du projet Essence Violette.</p>
+            <div class="project-tech">
+              <span class="tech-item"><i class="bi bi-filetype-js tech-icon"></i> JavaScript</span>
+              <span class="tech-item"><i class="bi bi-filetype-html tech-icon"></i> HTML5</span>
+              <span class="tech-item"><i class="bi bi-filetype-css tech-icon"></i> CSS3</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-link project-details-btn" data-project="essence-violette">Voir la fiche <i class="bi bi-card-checklist"></i></button>
+              <a href="assets/projettp/EssenceViolette .pdf" class="project-link">Voir le TP <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projet à la une 2 - Site vitrine -->
+        <div class="project-card project-featured filter-web" data-project="site-vitrine" tabindex="0" role="button" aria-label="Ouvrir la fiche du projet Site Vitrine en stage">
           <div class="project-img-container">
             <img src="https://www.mister-wp.com/wp-content/uploads/2020/11/Meilleur-Theme-WordPress-site-vitrine.jpg" alt="Site vitrine" class="project-img">
             <span class="project-badge">HTML/CSS/JS</span>
+            <span class="featured-badge"><i class="bi bi-star-fill"></i> À la une</span>
           </div>
           <div class="project-content">
             <h3 class="project-title">Site Vitrine En Stage (Martingale et Celeste)</h3>
@@ -230,11 +251,15 @@
                 <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/WordPress_blue_logo.svg" alt="WordPress" class="tech-icon" style="width: 1em; height: 1em; vertical-align: middle;">
                 WordPress
               </span>
-              
             </div>
-            <a href="assets/projettp/Notes de stage  1.pdf" class="project-link">Voir le TP <i class="bi bi-arrow-right"></i></a>
+            <div class="project-actions">
+              <button type="button" class="project-link project-details-btn" data-project="site-vitrine">Voir la fiche <i class="bi bi-card-checklist"></i></button>
+              <a href="assets/projettp/Notes de stage  1.pdf" class="project-link">Voir le TP <i class="bi bi-arrow-right"></i></a>
+            </div>
           </div>
         </div>
+
+        <!-- ================= AUTRES PROJETS ================= -->
 
         <!-- Projet 2 - Application de gestion -->
         <div class="project-card filter-web">
@@ -254,13 +279,10 @@
           </div>
         </div>
 
-
-
-
-
+        <!-- Morpion : image remplacée par une grille SVG intégrée (tu peux remettre ton ancienne image base64 si tu veux) -->
         <div class="project-card filter-web">
           <div class="project-img-container">
-            <img src="data:image/jpeg;base64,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" class="project-img">
+            <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 220'%3E%3Crect width='300' height='220' fill='%232c3e50'/%3E%3Cg stroke='%23ecf0f1' stroke-width='6' stroke-linecap='round'%3E%3Cline x1='110' y1='30' x2='110' y2='190'/%3E%3Cline x1='190' y1='30' x2='190' y2='190'/%3E%3Cline x1='60' y1='83' x2='240' y2='83'/%3E%3Cline x1='60' y1='137' x2='240' y2='137'/%3E%3C/g%3E%3Cg stroke='%233498db' stroke-width='7' stroke-linecap='round'%3E%3Cline x1='72' y1='42' x2='98' y2='70'/%3E%3Cline x1='98' y1='42' x2='72' y2='70'/%3E%3Cline x1='122' y1='96' x2='148' y2='124'/%3E%3Cline x1='148' y1='96' x2='122' y2='124'/%3E%3C/g%3E%3Cg fill='none' stroke='%23e74c3c' stroke-width='7'%3E%3Ccircle cx='150' cy='56' r='15'/%3E%3Ccircle cx='215' cy='110' r='15'/%3E%3C/g%3E%3C/svg%3E" alt="Morpion" class="project-img">
             <span class="project-badge">HTML/CSS/JAVASCRIPT</span>
           </div>
           <div class="project-content">
@@ -274,25 +296,6 @@
             <a href="assets/projettp/ProjetMorpion.pdf" class="project-link">Voir le TP <i class="bi bi-arrow-right"></i></a>
           </div>
         </div>
-
-
-        <div class="project-card filter-web">
-          <div class="project-img-container">
-            <img src="https://static.vecteezy.com/ti/photos-gratuite/t1/33034459-parfum-bouteille-avec-epanouissement-lilas-dans-une-magnifique-violet-couleur-ai-genere-photo.jpeg" alt="Application de gestion" class="project-img">
-            <span class="project-badge">HTML/CSS/JAVASCRIPT</span>
-          </div>
-          <div class="project-content">
-            <h3 class="project-title">Projet Essence Violette</h3>
-            <p class="project-description">Développement d'un jeu de morpion.</p>
-            <div class="project-tech">
-              <span class="tech-item"><i class="bi bi-filetype-js tech-icon"></i> JavaScript</span>
-              <span class="tech-item"><i class="bi bi-filetype-html tech-icon"></i> HTML5</span>
-              <span class="tech-item"><i class="bi bi-filetype-css tech-icon"></i> CSS3</span>
-            </div>
-            <a href="assets/projettp/EssenceViolette .pdf" class="project-link">Voir le TP <i class="bi bi-arrow-right"></i></a>
-          </div>
-        </div>
-
 
         <div class="project-card filter-web">
           <div class="project-img-container">
@@ -311,10 +314,7 @@
           </div>
         </div>
 
-
-
-
-             <div class="project-card filter-web">
+        <div class="project-card filter-web">
           <div class="project-img-container">
             <img src="https://i.ytimg.com/vi/MBnG9T_IYZY/sddefault.jpg" alt="Application de gestion" class="project-img">
             <span class="project-badge">HTML/CSS/JAVASCRIPT</span>
@@ -331,7 +331,22 @@
           </div>
         </div>
 
-
+        <div class="project-card filter-web">
+          <div class="project-img-container">
+            <img src="https://www.plainedelain-tourisme.com/wp-content/uploads/wpetourisme/38606673-diaporama.jpg" alt="Application de gestion" class="project-img">
+            <span class="project-badge">HTML/CSS/PHP</span>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">TP Bar sommelier</h3>
+            <p class="project-description">TP sur le site d'un bar</p>
+            <div class="project-tech">
+              <span class="tech-item"><i class="bi bi-filetype-php tech-icon"></i> php</span>
+              <span class="tech-item"><i class="bi bi-filetype-html tech-icon"></i> HTML5</span>
+              <span class="tech-item"><i class="bi bi-filetype-css tech-icon"></i> CSS3</span>
+            </div>
+            <a href="assets/projettp/Nawiss TP1 sommelier bar.pdf" class="project-link">Voir le TP <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
 
         <!-- Projet 3 - App mobile -->
         <div class="project-card filter-mobile">
@@ -367,9 +382,7 @@
           </div>
         </div>
 
-
-         
-         <div class="project-card filter-reseau">
+        <div class="project-card filter-reseau">
           <div class="project-img-container">
             <img src="https://www.gantt.com/wp-content/uploads/2024/11/create-gantt-charts-1_FR.png" alt="Réseau d'entreprise" class="project-img">
             <span class="project-badge">Réseau</span>
@@ -384,9 +397,6 @@
           </div>
         </div>
 
-
-
-             
         <div class="project-card filter-reseau">
           <div class="project-img-container">
             <img src="https://kinsta.com/fr/wp-content/uploads/sites/4/2023/05/install-git.jpg" alt="Réseau d'entreprise" class="project-img">
@@ -401,9 +411,6 @@
             <a href="assets/projettp/TP5_Git_Nawiss .pdf" class="project-link" target="_blank">Voir le TP <i class="bi bi-arrow-right"></i></a>
           </div>
         </div>
-
-
-
 
         <div class="project-card filter-reseau">
           <div class="project-img-container">
@@ -420,9 +427,6 @@
           </div>
         </div>
 
-
-
-
         <div class="project-card filter-reseau">
           <div class="project-img-container">
             <img src="https://ubunlog.com/wp-content/uploads/2019/03/Logo-de-Wireshark.png" alt="Réseau d'entreprise" class="project-img">
@@ -437,9 +441,6 @@
             <a href="assets/projettp/TP10_Wireshark Nawiss & alkan .pdf" class="project-link" target="_blank">Voir le TP <i class="bi bi-arrow-right"></i></a>
           </div>
         </div>
-
-
-
 
         <div class="project-card filter-reseau">
           <div class="project-img-container">
@@ -456,10 +457,6 @@
           </div>
         </div>
 
-
-
-
-        
         <div class="project-card filter-reseau">
           <div class="project-img-container">
             <img src="https://prd-cyberhub.oss-me-central-1.aliyuncs.com/uploads/ktetjCi-13QlTUNjeTWySQGxSRquwk" alt="Réseau d'entreprise" class="project-img">
@@ -474,8 +471,6 @@
             <a href="assets/projettp/TP6_JTR_Nawiss Makaya.pdf" class="project-link" target="_blank">Voir le TP <i class="bi bi-arrow-right"></i></a>
           </div>
         </div>
-
-
 
         <div class="project-card filter-reseau">
           <div class="project-img-container">
@@ -492,15 +487,6 @@
           </div>
         </div>
 
-
-
-
-
-
-       
-
-
-        
         <div class="project-card filter-reseau">
           <div class="project-img-container">
             <img src="https://media.ouest-france.fr/v1/pictures/MjAyNDExZGIwZWQ3MjU2ZDk3ZDc1ZDdjNzJmMjI0YmQ3ODI1NzQ?width=1260&height=708&focuspoint=50%2C25&cropresize=1&client_id=bpeditorial&sign=e61376d6a0d20c8064a013f39d841129ec2a2ecc293292c76fd16cf2b642c3ec" alt="Réseau d'entreprise" class="project-img">
@@ -516,7 +502,24 @@
           </div>
         </div>
 
+      </div><!-- /.projects-grid -->
+    </div><!-- /.projects-container -->
   </section>
+
+  <!-- ================= FENÊTRE FICHE PROJET (exposé) ================= -->
+  <div class="project-modal" id="projectModal" aria-hidden="true">
+    <div class="project-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="project-modal-close" id="modalClose" aria-label="Fermer">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="project-modal-header">
+        <span class="project-modal-tag"><i class="bi bi-star-fill"></i> Fiche projet</span>
+        <h2 id="modalTitle"></h2>
+      </div>
+      <div class="project-tabs" id="modalTabs" role="tablist" aria-label="Rubriques du projet"></div>
+      <div class="project-tab-panel" id="modalPanel" role="tabpanel" tabindex="0"></div>
+    </div>
+  </div>
 
   <footer id="footer" class="footer light-background">
     <div class="container">
@@ -526,7 +529,7 @@
       <div class="social-links d-flex justify-content-center">
         <a href="https://www.linkedin.com/in/nawiss-makaya-37119a230/"><i class="bi bi-linkedin"></i></a>
       </div>
-    
+
     </div>
   </footer>
 
@@ -553,19 +556,16 @@
   <!-- Script pour le filtrage des projets -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      // Filtrage des projets
       const filterButtons = document.querySelectorAll('.filter-btn');
       const projectCards = document.querySelectorAll('.project-card');
 
       filterButtons.forEach(button => {
         button.addEventListener('click', () => {
-          // Active le bouton cliqué
           filterButtons.forEach(btn => btn.classList.remove('active'));
           button.classList.add('active');
 
-          // Filtre les projets
           const filterValue = button.getAttribute('data-filter');
-          
+
           projectCards.forEach(card => {
             if (filterValue === '*' || card.classList.contains(filterValue.replace('.', ''))) {
               card.style.display = 'block';
@@ -576,15 +576,194 @@
           });
         });
       });
-
-      // Correction pour les liens - s'assurer qu'ils sont cliquables
-      document.querySelectorAll('.project-link').forEach(link => {
-        link.addEventListener('click', function(e) {
-          // Empêche la propagation de l'événement si nécessaire
-          e.stopPropagation();
-        });
-      });
     });
+  </script>
+
+  <!-- ================= SCRIPT FICHES PROJETS (exposé) ================= -->
+  <script>
+    /* ==========================================================
+       👉 TES FICHES SONT ICI (textes entre accents graves `...`)
+       - Les images : change le "src" (assets/img/....png). Le cadre pointillé
+         "Image à ajouter" disparaît tout seul quand l'image existe.
+       - "etapes" : une phrase par ligne dans la liste []
+       - Tu peux mettre du HTML dans chaque texte : <strong>, <br>, <ul><li>, <a href="">,
+         et des IMAGES : <img src="assets/img/ma-photo.png" alt="description">
+         (les images s'adaptent toute seules à la largeur)
+       - Chaque rubrique = un onglet, avec scroll vertical si le contenu est long
+       ========================================================== */
+    var projectDetails = {
+      "essence-violette": {
+        titre: `Projet Essence Violette`,
+        contexte: `<div class="split"><div class="split-text"><ul class="short-list "><li><i class="bi bi-person-heart"></i><span>Une cliente novice en informatique avait besoin d'un site vitrine.</span></li><li><i class="bi bi-shop"></i><span>Sa boutique de parfums est à Tourrettes-sur-Loup.</span></li><li><i class="bi bi-droplet-fill"></i><span>Eaux de toilette, savons, brumes d'oreiller… tout en violet.</span></li></ul></div><figure class="mini-img"><img src="https://violettesdetourrettes.fr/158-home_default/parfum-d-ambiance.jpg" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure></div><figure class="big-img"><img src="assets/img/Capture%20d'%C3%A9cran%202026-12-06%20194449.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        deroule: `<div class="split"><div class="split-text"><ul class="steps-timeline"><li><strong>Rencontre avec la cliente</strong><br>Comprendre ce qu'elle voulait.</li><li><strong>Création du site</strong><br>Environ 3 semaines, en 2023.</li><li><strong>Points réguliers</strong><br>Je lui montrais l'avancée et je corrigeais.</li><li><strong>Finalisation</strong><br>Derniers ajustements avant de lui remettre le site.</li></ul></div><figure class="mini-img"><img src="assets/img/ev-deroule-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure></div><figure class="big-img"><img src="assets/img/Capture%20d'%C3%A9cran%202026-12-06%20200715.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        difficultes: `<ul class="short-list bad"><li><i class="bi bi-database-fill"></i><span>Les bases de données : je ne les maîtrisais pas.</span></li><li><i class="bi bi-cloud-slash-fill"></i><span>Le site serait hébergé ailleurs, mais je pensais devoir l'héberger.</span></li><li><i class="bi bi-question-circle-fill"></i><span>Je codais des choses que je ne comprenais pas.</span></li><li><i class="bi bi-exclamation-triangle-fill"></i><span>Résultat : un site plus complexe que nécessaire.</span></li></ul><figure class="mini-img"><img src="assets/img/ev-difficultes-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        facilites: `<ul class="short-list good"><li><i class="bi bi-code-slash"></i><span>Le site en lui-même n'était pas si compliqué à coder.</span></li><li><i class="bi bi-chat-heart-fill"></i><span>La cliente était à l'écoute et disponible.</span></li><li><i class="bi bi-file-earmark-code-fill"></i><span>Je connaissais déjà les bases du HTML et du CSS.</span></li></ul><figure class="mini-img"><img src="assets/img/ev-facilites-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        imgDifficultes: `<figure class="big-img"><img src="assets/img/ev-difficultes-grosse.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        aime: `<ul class="short-list good"><li><i class="bi bi-people-fill"></i><span>Le contact avec la cliente.</span></li></ul><figure class="mini-img"><img src="assets/img/ev-aime-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        pasAime: `<ul class="short-list bad"><li><i class="bi bi-emoji-dizzy"></i><span>Je prenais parfois des décisions peu rationnelles.</span></li></ul><figure class="mini-img"><img src="assets/img/ev-pasaime-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        imgRessenti: `<figure class="big-img"><img src="assets/img/ev-avis-grosse.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        conclusion: `<div class="split"><div class="split-text"><ul class="short-list "><li><i class="bi bi-person-check-fill"></i><span>De l'autonomie : ne plus toujours me reposer sur quelqu'un.</span></li><li><i class="bi bi-eye-fill"></i><span>Regarder mon travail avec un œil extérieur.</span></li><li><i class="bi bi-briefcase-fill"></i><span>Un pied dans le monde pro et la demande client.</span></li><li><i class="bi bi-megaphone-fill"></i><span>En indépendant : aller chercher les clients, pas les attendre.</span></li></ul></div><figure class="mini-img"><img src="https://violettesdetourrettes.fr/195-home_default/mini-bougie-a-la-violette.jpg" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure></div><figure class="big-img"><img src="assets/img/ev-apport-grosse.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`
+      },
+      "site-vitrine": {
+        titre: `Site Vitrine En Stage (Martingale et Celeste)`,
+        contexte: `<div class="split"><div class="split-text"><ul class="short-list "><li><i class="bi bi-building"></i><span>L'entreprise crée des sites vitrines pour ses clients.</span></li><li><i class="bi bi-wordpress"></i><span>Mon stage : travailler sur ces sites avec WordPress.</span></li></ul></div><figure class="mini-img"><img src="assets/img/Capture d'écran 2026-12-06 200233.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure></div><figure class="big-img"><img src="assets/img/Capture%20d'%C3%A9cran%202026-12-06%20195919.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        deroule: `<div class="split"><div class="split-text"><ul class="steps-timeline"><li><strong>Création d'un Trello</strong><br>Pour organiser les tâches.</li><li><strong>Repérage des concurrents</strong><br>Les premiers jours : voir comment on se place.</li><li><strong>Objectif SEO</strong><br>Trouver comment avoir un avantage.</li><li><strong>Compte rendu chaque semaine</strong><br>Un point global pour voir où j'en suis.</li></ul></div><figure class="mini-img"><img src="assets/img/mc-deroule-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure></div><figure class="big-img"><img src="assets/img/Capture%20d'%C3%A9cran%202026-12-06%20195447.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        difficultes: `<ul class="short-list bad"><li><i class="bi bi-wordpress"></i><span>WordPress était nouveau pour moi.</span></li><li><i class="bi bi-bug-fill"></i><span>Un bug faisait planter le site : peur de tout casser.</span></li><li><i class="bi bi-person-fill"></i><span>Souvent seul : je devais me débrouiller.</span></li><li><i class="bi bi-graph-up-arrow"></i><span>Pas encore de vision long terme pour être premier en SEO.</span></li></ul><figure class="mini-img"><img src="assets/img/mc-difficultes-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        facilites: `<ul class="short-list good"><li><i class="bi bi-code-slash"></i><span>Des plugins permettaient de coder : cohérent avec le BTS SIO.</span></li><li><i class="bi bi-check-circle-fill"></i><span>Je me suis senti à l'aise sur ces parties.</span></li></ul><figure class="mini-img"><img src="assets/img/mc-facilites-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        imgDifficultes: `<figure class="big-img"><img src="assets/img/mc-difficultes-grosse.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        aime: `<ul class="short-list good"><li><i class="bi bi-trophy-fill"></i><span>Me challenger.</span></li></ul><figure class="mini-img"><img src="assets/img/mc-aime-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        pasAime: `<ul class="short-list bad"><li><i class="bi bi-arrow-repeat"></i><span>Corriger une erreur et en voir apparaître une autre.</span></li></ul><figure class="mini-img"><img src="assets/img/mc-pasaime-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        imgRessenti: `<figure class="big-img"><img src="assets/img/mc-avis-grosse.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`,
+        conclusion: `<div class="split"><div class="split-text"><ul class="short-list "><li><i class="bi bi-wordpress"></i><span>Une vraie prise en main de WordPress.</span></li><li><i class="bi bi-person-check-fill"></i><span>Plus d'autonomie : savoir me débrouiller seul.</span></li><li><i class="bi bi-search"></i><span>Les bases du SEO.</span></li><li><i class="bi bi-kanban-fill"></i><span>Le réflexe de m'organiser (Trello, comptes rendus).</span></li></ul></div><figure class="mini-img"><img src="assets/img/mc-apport-petite.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure></div><figure class="big-img"><img src="assets/img/mc-apport-grosse.png" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('empty');this.style.display='none'"></figure>`
+      }
+    };
+
+    /* ---------- Logique de la fenêtre (ne pas toucher) ---------- */
+    (function() {
+      var lastFocused = null;
+      var currentKey = null;
+      var currentTab = null;
+
+      var TABS = [
+        { id: 'contexte',    icon: 'bi-building',      label: 'Contexte',        title: 'Contexte',                          get: function(d) { return d.contexte; } },
+        { id: 'deroule',     icon: 'bi-calendar-check',label: 'Déroulé du stage', title: 'Déroulé du stage',                 get: function(d) { return d.deroule; } },
+        { id: 'difficultes', icon: 'bi-speedometer2',  label: 'Difficultés / Facilités', title: 'Difficultés / Facilités',   get: function(d) {
+            return '<div class="like-split">' +
+              '<div class="like-ko"><strong><i class="bi bi-exclamation-triangle-fill"></i> Difficultés</strong><div>' + d.difficultes + '</div></div>' +
+              '<div class="like-ok"><strong><i class="bi bi-lightning-charge-fill"></i> Facilités</strong><div>' + d.facilites + '</div></div>' +
+            '</div>' + (d.imgDifficultes || '');
+        } },
+        { id: 'ressenti',    icon: 'bi-heart-fill',    label: 'Aimé / Pas aimé', title: 'Aimé / Pas aimé',                   get: function(d) {
+            return '<div class="like-split">' +
+              '<div class="like-ok"><strong><i class="bi bi-hand-thumbs-up-fill"></i> J\'ai aimé</strong><div>' + d.aime + '</div></div>' +
+              '<div class="like-ko"><strong><i class="bi bi-hand-thumbs-down-fill"></i> Moins aimé</strong><div>' + d.pasAime + '</div></div>' +
+            '</div>' + (d.imgRessenti || '');
+        } },
+        { id: 'conclusion',  icon: 'bi-trophy-fill',   label: 'Ce que ça m\'a apporté', title: 'Ce que ça m\'a apporté (conclusion)', get: function(d) { return d.conclusion; } }
+      ];
+
+      function showTab(id, focusTab) {
+        var d = projectDetails[currentKey];
+        var tab = TABS.filter(function(t) { return t.id === id; })[0];
+        if (!d || !tab) return;
+        currentTab = id;
+
+        document.querySelectorAll('#modalTabs .project-tab').forEach(function(btn) {
+          var on = btn.getAttribute('data-tab') === id;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          btn.setAttribute('tabindex', on ? '0' : '-1');
+          if (on && focusTab) btn.focus();
+          if (on && btn.scrollIntoView) btn.scrollIntoView({ block: 'nearest', inline: 'center' });
+        });
+
+        var panel = document.getElementById('modalPanel');
+        panel.setAttribute('aria-labelledby', 'tab-' + id);
+        panel.innerHTML =
+          '<h3 class="tab-title"><i class="bi ' + tab.icon + '"></i> ' + tab.title + '</h3>' +
+          '<div class="tab-body">' + tab.get(d) + '</div>';
+        panel.scrollTop = 0;
+      }
+
+      function openModal(key) {
+        var d = projectDetails[key];
+        var modal = document.getElementById('projectModal');
+        if (!d || !modal) return;
+        currentKey = key;
+
+        document.getElementById('modalTitle').textContent = d.titre;
+
+        document.getElementById('modalTabs').innerHTML = TABS.map(function(t) {
+          return '<button type="button" class="project-tab" role="tab" id="tab-' + t.id + '" data-tab="' + t.id + '">' +
+                   '<i class="bi ' + t.icon + '"></i><span>' + t.label + '</span></button>';
+        }).join('');
+
+        showTab(TABS[0].id, false);
+
+        lastFocused = document.activeElement;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('modalClose').focus();
+      }
+
+      function closeModal() {
+        var modal = document.getElementById('projectModal');
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+
+      /* Un seul écouteur de clic sur toute la page (délégation) */
+      document.addEventListener('click', function(e) {
+        var t = e.target;
+
+        // 0) Onglet de la fiche
+        var tabBtn = t.closest('.project-tab');
+        if (tabBtn) {
+          showTab(tabBtn.getAttribute('data-tab'), false);
+          return;
+        }
+
+        // 1) Bouton "Voir la fiche"
+        var btn = t.closest('.project-details-btn');
+        if (btn) {
+          e.preventDefault();
+          openModal(btn.getAttribute('data-project'));
+          return;
+        }
+
+        // 2) Croix de fermeture
+        if (t.closest('#modalClose')) {
+          closeModal();
+          return;
+        }
+
+        // 3) Clic sur le fond sombre
+        if (t.id === 'projectModal') {
+          closeModal();
+          return;
+        }
+
+        // 4) Clic sur la carte (sauf liens "Voir le TP")
+        if (t.closest('a')) return;
+        var card = t.closest('.project-featured');
+        if (card) {
+          openModal(card.getAttribute('data-project'));
+        }
+      });
+
+      // Clavier : flèches entre onglets, Échap pour fermer, Entrée/Espace sur la carte
+      document.addEventListener('keydown', function(e) {
+        var modal = document.getElementById('projectModal');
+        var isOpen = modal.classList.contains('open');
+
+        if (e.key === 'Escape' && isOpen) {
+          closeModal();
+          return;
+        }
+
+        if (isOpen && e.target.classList && e.target.classList.contains('project-tab')) {
+          var ids = TABS.map(function(t) { return t.id; });
+          var i = ids.indexOf(currentTab);
+          if (e.key === 'ArrowRight') i = (i + 1) % ids.length;
+          else if (e.key === 'ArrowLeft') i = (i - 1 + ids.length) % ids.length;
+          else if (e.key === 'Home') i = 0;
+          else if (e.key === 'End') i = ids.length - 1;
+          else return;
+          e.preventDefault();
+          showTab(ids[i], true);
+          return;
+        }
+
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList &&
+            e.target.classList.contains('project-featured')) {
+          e.preventDefault();
+          openModal(e.target.getAttribute('data-project'));
+        }
+      });
+    })();
   </script>
 
 <style>
@@ -625,6 +804,7 @@
     background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(52, 152, 219, 0.03)" d="M0,0 L100,0 L100,100 Q50,80 0,100 L0,0 Z"></path></svg>') no-repeat;
     background-size: cover;
     z-index: 0;
+    pointer-events: none;
   }
 
   .projects-container {
@@ -738,6 +918,7 @@
     background: linear-gradient(135deg, rgba(52, 152, 219, 0.1) 0%, rgba(44, 62, 80, 0.1) 100%);
     opacity: 0;
     transition: opacity 0.3s ease;
+    pointer-events: none;
   }
 
   .project-card:hover::before {
@@ -845,9 +1026,398 @@
     transform: translateX(5px);
   }
 
-  /* Effet spécial au survol */
   .project-card:hover .project-title {
     color: #3498db;
+  }
+
+  /* ===== Projets mis en avant ===== */
+  .project-featured {
+    cursor: pointer;
+    border: 2px solid #3498db;
+    box-shadow: 0 12px 35px rgba(52, 152, 219, 0.22);
+  }
+
+  .project-featured:focus-visible {
+    outline: 3px solid #f1c40f;
+    outline-offset: 3px;
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #f1c40f;
+    color: #2c3e50;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(241, 196, 15, 0.4);
+    z-index: 1;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  button.project-link {
+    border: 0;
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  .project-details-btn {
+    background: #2c3e50;
+    box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3);
+  }
+
+  .project-details-btn:hover {
+    background: #1a252f;
+  }
+
+  /* ===== Fenêtre fiche projet ===== */
+  .project-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(20, 30, 40, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .project-modal.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .project-modal-dialog {
+    background: #f5f7fa;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 980px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    transform: translateY(30px) scale(0.97);
+    transition: transform 0.35s ease;
+  }
+
+  .project-modal.open .project-modal-dialog {
+    transform: translateY(0) scale(1);
+  }
+
+  .project-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: #e74c3c;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .project-modal-close:hover {
+    background: #c0392b;
+    transform: rotate(90deg);
+  }
+
+  .project-modal-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 0 40px;
+  }
+
+  .project-modal-tag {
+    display: inline-block;
+    background: #f1c40f;
+    color: #2c3e50;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .project-modal-header h2 {
+    font-size: 1.9rem;
+    color: #2c3e50;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  /* La fenêtre garde une taille fixe : seul le contenu de l'onglet défile */
+  .project-modal-dialog {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 96vw;
+    max-width: 1400px;
+    max-height: none;
+    height: 94vh;
+    height: 94dvh;
+  }
+
+  .project-modal {
+    padding: 12px;
+  }
+
+  .project-modal-header {
+    flex: 0 0 auto;
+    margin-bottom: 20px;
+  }
+
+  /* Barre d'onglets */
+  .project-tabs {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #e1e6eb;
+  }
+
+  .project-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 16px;
+    border: 2px solid #3498db;
+    background: white;
+    color: #3498db;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .project-tab:hover {
+    background: rgba(52, 152, 219, 0.12);
+  }
+
+  .project-tab.active {
+    background: #3498db;
+    color: white;
+    box-shadow: 0 6px 16px rgba(52, 152, 219, 0.35);
+  }
+
+  .project-tab:focus-visible {
+    outline: 3px solid #f1c40f;
+    outline-offset: 2px;
+  }
+
+  /* Zone de contenu : scroll vertical si c'est long */
+  .project-tab-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    margin-top: 18px;
+    padding: 24px 26px;
+    background: white;
+    border-radius: 14px;
+    border-top: 4px solid #3498db;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    animation: fadeInUp 0.35s ease-out;
+  }
+
+  .project-tab-panel:focus {
+    outline: none;
+  }
+
+  .tab-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0 0 16px 0;
+  }
+
+  .tab-title i {
+    color: #3498db;
+  }
+
+  .tab-body {
+    color: #555;
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+
+  .tab-body img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 14px auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  }
+
+  .tab-body ul,
+  .tab-body ol {
+    padding-left: 22px;
+  }
+
+  .info-steps {
+    margin: 0;
+  }
+
+  .info-steps li {
+    margin-bottom: 8px;
+  }
+
+  .like-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .like-split > div > div {
+    margin-top: 8px;
+  }
+
+  .like-ok,
+  .like-ko {
+    padding: 14px 16px;
+    border-radius: 10px;
+  }
+
+  .like-ok {
+    background: rgba(46, 204, 113, 0.12);
+  }
+
+  .like-ok strong {
+    color: #27ae60;
+  }
+
+  .like-ko {
+    background: rgba(231, 76, 60, 0.1);
+  }
+
+  .like-ko strong {
+    color: #c0392b;
+  }
+
+  @media (max-width: 700px) {
+    .project-modal {
+      padding: 10px;
+    }
+
+    .project-modal-dialog {
+      padding: 22px 14px 14px;
+      width: 100%;
+      height: 96vh;
+      height: 96dvh;
+    }
+
+    .project-modal-header {
+      padding: 0 30px;
+      margin-bottom: 14px;
+    }
+
+    .project-modal-header h2 {
+      font-size: 1.3rem;
+    }
+
+    /* Onglets sur une seule ligne, qu'on fait glisser */
+    .project-tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .project-tab {
+      flex: 0 0 auto;
+    }
+
+    .project-tab-panel {
+      padding: 18px 16px;
+    }
+
+    .like-split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ===== Contenu des fiches : petites / grosses images, listes courtes ===== */
+  .tab-body .split { display: flex; align-items: center; gap: 24px; }
+  .tab-body .split-text { flex: 1; }
+  .tab-body .split > .mini-img { flex: 0 0 130px; margin: 0; }
+  .tab-body .mini-img { margin: 14px auto 0; text-align: center; width: 130px; }
+  .tab-body .mini-img img { width: 130px; height: 130px; object-fit: cover; margin: 0 auto; }
+  .tab-body .big-img { margin: 22px 0 0; text-align: center; }
+  .tab-body .big-img img { width: 100%; }
+
+  .tab-body .mini-img.empty,
+  .tab-body .big-img.empty {
+    border: 2px dashed #b5c9dc;
+    border-radius: 12px;
+    color: #95a5b4;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tab-body .mini-img.empty { height: 130px; }
+  .tab-body .big-img.empty { height: 220px; }
+  .tab-body .mini-img.empty::before,
+  .tab-body .big-img.empty::before { content: "Image à ajouter"; }
+
+  .tab-body .short-list { list-style: none; padding-left: 0; margin: 0; }
+  .tab-body .short-list li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .tab-body .short-list li i { color: #3498db; font-size: 1.1rem; line-height: 1.6; }
+  .tab-body .short-list.good li i { color: #27ae60; }
+  .tab-body .short-list.bad li i { color: #e67e22; }
+
+  .tab-body .steps-timeline {
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 0 14px;
+    counter-reset: step;
+    border-left: 3px solid #d6e6f5;
+  }
+  .tab-body .steps-timeline li { position: relative; padding: 0 0 20px 34px; counter-increment: step; }
+  .tab-body .steps-timeline li:last-child { padding-bottom: 0; }
+  .tab-body .steps-timeline li::before {
+    content: counter(step);
+    position: absolute;
+    left: -17px;
+    top: 0;
+    width: 31px;
+    height: 31px;
+    background: #3498db;
+    color: white;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tab-body .steps-timeline strong { color: #2c3e50; }
+
+  @media (max-width: 700px) {
+    .tab-body .split { flex-direction: column-reverse; }
+    .tab-body .split > .mini-img { flex: none; }
   }
 
   /* Responsive */
@@ -855,11 +1425,11 @@
     .projects-grid {
       grid-template-columns: 1fr;
     }
-    
+
     .section-title-projects h2 {
       font-size: 2.2rem;
     }
-    
+
     .project-content {
       padding: 20px;
     }
@@ -877,12 +1447,12 @@
     }
   }
 </style>
-</body>
-</html><script>
+
+<script>
   document.addEventListener('DOMContentLoaded', function() {
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     const navLinks = document.querySelectorAll('#navmenu ul li a');
-    
+
     navLinks.forEach(link => {
       const linkPage = link.getAttribute('href');
       if (linkPage === currentPage) {
@@ -891,3 +1461,5 @@
     });
   });
 </script>
+</body>
+</html>
